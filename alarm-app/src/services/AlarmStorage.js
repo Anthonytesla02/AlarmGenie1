@@ -3,6 +3,8 @@ import { NotificationService } from './NotificationService';
 
 const ALARMS_STORAGE_KEY = '@alarms';
 const DISMISSAL_CODES_STORAGE_KEY = '@dismissal_codes';
+const SETTINGS_STORAGE_KEY = '@settings';
+const SNOOZE_DATA_STORAGE_KEY = '@snooze_data';
 
 export class AlarmStorage {
   static async saveAlarms(alarms) {
@@ -181,6 +183,71 @@ export class AlarmStorage {
     } catch (error) {
       console.error('Error incrementing code attempts:', error);
       return 0;
+    }
+  }
+
+  // Settings management
+  static async saveSettings(settings) {
+    try {
+      await AsyncStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+    } catch (error) {
+      console.error('Error saving settings:', error);
+      throw error;
+    }
+  }
+
+  static async getSettings() {
+    try {
+      const settingsData = await AsyncStorage.getItem(SETTINGS_STORAGE_KEY);
+      return settingsData ? JSON.parse(settingsData) : null;
+    } catch (error) {
+      console.error('Error loading settings:', error);
+      return null;
+    }
+  }
+
+  // Snooze data management
+  static async saveSnoozeData(alarmId, snoozeData) {
+    try {
+      const allSnoozeData = await this.loadAllSnoozeData();
+      allSnoozeData[alarmId] = {
+        ...snoozeData,
+        lastSnoozeTime: Date.now(),
+      };
+      await AsyncStorage.setItem(SNOOZE_DATA_STORAGE_KEY, JSON.stringify(allSnoozeData));
+    } catch (error) {
+      console.error('Error saving snooze data:', error);
+      throw error;
+    }
+  }
+
+  static async loadAllSnoozeData() {
+    try {
+      const snoozeData = await AsyncStorage.getItem(SNOOZE_DATA_STORAGE_KEY);
+      return snoozeData ? JSON.parse(snoozeData) : {};
+    } catch (error) {
+      console.error('Error loading snooze data:', error);
+      return {};
+    }
+  }
+
+  static async getSnoozeData(alarmId) {
+    try {
+      const allSnoozeData = await this.loadAllSnoozeData();
+      return allSnoozeData[alarmId] || null;
+    } catch (error) {
+      console.error('Error getting snooze data:', error);
+      return null;
+    }
+  }
+
+  static async clearSnoozeData(alarmId) {
+    try {
+      const allSnoozeData = await this.loadAllSnoozeData();
+      delete allSnoozeData[alarmId];
+      await AsyncStorage.setItem(SNOOZE_DATA_STORAGE_KEY, JSON.stringify(allSnoozeData));
+    } catch (error) {
+      console.error('Error clearing snooze data:', error);
     }
   }
 }

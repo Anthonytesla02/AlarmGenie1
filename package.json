@@ -10,6 +10,9 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@react-native-community/slider": "^5.0.1",
+    "expo-document-picker": "^14.0.7",
+    "expo-keep-awake": "^15.0.7",
     "serve": "^14.2.5"
   }
 }

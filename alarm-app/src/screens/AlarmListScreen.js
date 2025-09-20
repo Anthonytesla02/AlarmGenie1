@@ -125,6 +125,17 @@ export default function AlarmListScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
+      {/* Header with Settings Button */}
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>My Alarms</Text>
+        <TouchableOpacity
+          style={styles.settingsButton}
+          onPress={() => navigation.navigate('Settings')}
+        >
+          <Ionicons name="settings" size={24} color="#007AFF" />
+        </TouchableOpacity>
+      </View>
+
       {alarms.length === 0 ? (
         <View style={styles.centerContainer}>
           <Ionicons name="alarm-outline" size={64} color="#ccc" />
@@ -154,6 +165,27 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f5f5f5',
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 50,
+    paddingBottom: 20,
+    backgroundColor: 'white',
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+  },
+  headerTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  settingsButton: {
+    padding: 8,
+    borderRadius: 20,
+    backgroundColor: '#f0f7ff',
   },
   centerContainer: {
     flex: 1,

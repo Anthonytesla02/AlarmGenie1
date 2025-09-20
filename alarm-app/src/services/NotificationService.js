@@ -124,4 +124,46 @@ export class NotificationService {
       responseSubscription.remove();
     };
   }
+
+  // Snooze alarm functionality
+  static async scheduleSnoozeAlarm(alarmId, snoozeTime, snoozeMinutes) {
+    try {
+      await this.setupNotificationChannels();
+      
+      const notificationId = await Notifications.scheduleNotificationAsync({
+        content: {
+          title: '🔔 Snoozed Alarm',
+          body: `Alarm snoozed for ${snoozeMinutes} minute${snoozeMinutes !== 1 ? 's' : ''}`,
+          sound: true,
+          priority: Notifications.AndroidNotificationPriority.MAX,
+          vibrate: [0, 250, 250, 250],
+          data: {
+            alarmId: alarmId,
+            duration: 5, // Default duration for snoozed alarms
+            type: 'snooze'
+          },
+        },
+        trigger: { date: snoozeTime },
+        ...(Platform.OS === 'android' && {
+          identifier: `alarm-snooze-${alarmId}-${Date.now()}`,
+          channelId: 'alarm-channel',
+        })
+      });
+
+      return notificationId;
+    } catch (error) {
+      console.error('Error scheduling snooze alarm:', error);
+      throw error;
+    }
+  }
+
+  static async cancelSnoozeAlarm(notificationId) {
+    try {
+      if (notificationId) {
+        await Notifications.cancelScheduledNotificationAsync(notificationId);
+      }
+    } catch (error) {
+      console.error('Error cancelling snooze alarm:', error);
+    }
+  }
 }

@@ -7,6 +7,7 @@ import * as Notifications from 'expo-notifications';
 import AlarmListScreen from './src/screens/AlarmListScreen';
 import CreateAlarmScreen from './src/screens/CreateAlarmScreen';
 import DismissAlarmScreen from './src/screens/DismissAlarmScreen';
+import SettingsScreen from './src/screens/SettingsScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -52,6 +53,11 @@ export default function App() {
             headerLeft: () => null, // Prevent going back
             gestureEnabled: false, // Disable swipe back
           }}
+        />
+        <Stack.Screen 
+          name="Settings" 
+          component={SettingsScreen} 
+          options={{ title: 'Settings' }}
         />
       </Stack.Navigator>
       <StatusBar style="auto" />

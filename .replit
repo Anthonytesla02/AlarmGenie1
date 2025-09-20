@@ -20,7 +20,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "cd alarm-app && npx expo start --web --port 5000 --host lan"
+args = "cd alarm-app && npx expo start --web --port 5000 --host tunnel --clear"
 waitForPort = 5000
 
 [workflows.workflow.metadata]
@@ -31,7 +31,11 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 34219
+localPort = 5001
+externalPort = 3001
+
+[[ports]]
+localPort = 35447
 externalPort = 3000
 
 [nix]
